@@ -12,3 +12,8 @@ desativar ambiente virtual
 ```bash
 deactivate
 ```
+Criar .exe com pyinstaller
+
+```bash
+py -m PyInstaller --onefile list.py
+```
