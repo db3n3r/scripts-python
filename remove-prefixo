@@ -7,6 +7,12 @@ def remove_prefix(directory, prefix):
             old_path = os.path.join(directory, filename)
             new_filename = filename[len(prefix):]  # Remove o prefixo
             new_path = os.path.join(directory, new_filename)
+
+            # No Linux, os.rename sobrescreve o destino sem avisar
+            if os.path.lexists(new_path):
+                print(f"Aviso: {filename} não foi renomeado, o destino já existe: {new_path}")
+                continue
+
             os.rename(old_path, new_path)
 
 if __name__ == "__main__":
