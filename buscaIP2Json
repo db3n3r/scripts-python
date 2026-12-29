@@ -20,11 +20,8 @@ filtered_ip_prefixes = [
     if prefix.get('network_border_group') in {'us-east-1', 'GLOBAL'}
 ]
 
-filtered_ip_prefixes
-
-unique_ip_prefixes = list(set(filtered_ip_prefixes))
-
-unique_ip_prefixes
+# Remover repetidos e ordenar
+unique_ip_prefixes = sorted(set(filtered_ip_prefixes))
 
 for ip in unique_ip_prefixes:
-         print(ip)
+    print(ip)
