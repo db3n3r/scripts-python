@@ -1,6 +1,13 @@
 import json
-# Caminho para o arquivo JSON carregado
-file_path = 'C://Users/login//Desktop//as.txt'
+import sys
+
+if len(sys.argv) < 2:
+    print("Uso correto:")
+    print(f"python {sys.argv[0]} caminho/do/arquivo.json")
+    sys.exit(1)
+
+# Caminho para o arquivo JSON
+file_path = sys.argv[1]
 
 # Carregar o conteúdo do arquivo
 with open(file_path, 'r') as file:
